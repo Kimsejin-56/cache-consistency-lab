@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: cache-consistency-lab
+  sql:
+    init:
+      mode: always

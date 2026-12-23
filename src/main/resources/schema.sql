@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS product_price (
+    id    BIGINT NOT NULL PRIMARY KEY,
+    price BIGINT NOT NULL
+);
