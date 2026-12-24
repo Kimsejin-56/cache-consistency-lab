@@ -22,7 +22,7 @@
 |---|---|---|---|
 | v0 | 매번 DB 조회 | 조회마다 쿼리 발생 | [완료](src/test/java/cachelab/v0/PriceCacheRepositoryV0Test.java) |
 | v1 | 로컬 캐시, 저장한 서버만 갱신 | 다른 서버는 옛 가격 | [완료](src/test/java/cachelab/v1/PriceCacheRepositoryV1Test.java) |
-| v2 | 주기적으로 전체 갱신 (TTL) | 변경이 없어도 매번 전체 조회 | 예정 |
+| v2 | 30초마다 전체 갱신 (TTL) | 변경이 없어도 매번 전체 조회 | [완료](src/test/java/cachelab/v2/PriceCacheRepositoryV2Test.java) |
 | v3 | 버전이 다를 때만 갱신 | 옛 데이터에 새 버전이 붙으면 다음 변경까지 어긋남 | 예정 |
 | v4 | v3의 함정 보완 | 확인 주기만큼의 지연 | 예정 |
 
