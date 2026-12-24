@@ -1,6 +1,7 @@
 package cachelab.v0;
 
 import cachelab.common.PriceCache;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 public class PriceCacheRepositoryV0 implements PriceCache {
@@ -19,7 +20,10 @@ public class PriceCacheRepositoryV0 implements PriceCache {
 
     @Override
     public void changePrice(long productId, long newPrice) {
-        jdbcTemplate.update(
+        int updated = jdbcTemplate.update(
                 "UPDATE product_price SET price = ? WHERE id = ?", newPrice, productId);
+        if (updated == 0) {
+            throw new EmptyResultDataAccessException("상품이 없습니다. id=" + productId, 1);
+        }
     }
 }

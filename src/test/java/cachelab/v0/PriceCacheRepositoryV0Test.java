@@ -1,6 +1,7 @@
 package cachelab.v0;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import cachelab.TestcontainersConfiguration;
 import cachelab.common.PriceCache;
@@ -10,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -63,6 +65,13 @@ class PriceCacheRepositoryV0Test {
 
         assertThat(serverA.getPrice(PRODUCT_ID)).isEqualTo(2000L);
         assertThat(serverB.getPrice(PRODUCT_ID)).isEqualTo(2000L);
+    }
+
+    @Test
+    @DisplayName("없는 상품의 가격을 바꾸면 예외가 발생한다")
+    void changeUnknownProduct() {
+        assertThatThrownBy(() -> serverA.changePrice(999L, 2000L))
+                .isInstanceOf(EmptyResultDataAccessException.class);
     }
 
     private long countSelectQueries() {
